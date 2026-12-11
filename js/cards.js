@@ -5,6 +5,7 @@ const dialog = document.getElementById("detail");
 DESTINATIONS.forEach(destination => {
   const card = document.createElement("article");
   card.className = "card";
+  card.dataset.id = destination.id;
 
   const image = document.createElement("div");
   image.className = "card-img";
@@ -46,19 +47,30 @@ DESTINATIONS.forEach(destination => {
     document.getElementById("dTitle").textContent = destination.name;
     document.getElementById("dType").textContent = destination.type;
     document.getElementById("dText").textContent = destination.detail;
+    const guideLink = document.getElementById("dGuide");
+    guideLink.hidden = !destination.guideHref;
+    if (destination.guideHref) {
+      guideLink.href = destination.guideHref;
+      guideLink.textContent = destination.guideLabel;
+    } else {
+      guideLink.removeAttribute("href");
+      guideLink.textContent = "";
+    }
     dialog.showModal();
     document.body.classList.add("modal-open");
   });
 
-  const mapButton = document.createElement("button");
-  mapButton.className = "btn btn-small";
-  mapButton.type = "button";
-  mapButton.textContent = "Lihat di Peta";
-  mapButton.addEventListener("click", () => {
-    location.href = "peta.html?destinasi=" + encodeURIComponent(destination.id);
-  });
+  const nextLink = document.createElement("a");
+  nextLink.className = "btn btn-small";
+  if (destination.coords && !destination.restricted) {
+    nextLink.textContent = "Lihat di Peta";
+    nextLink.href = "peta.html?destinasi=" + encodeURIComponent(destination.id);
+  } else {
+    nextLink.textContent = destination.guideLabel;
+    nextLink.href = destination.guideHref;
+  }
 
-  buttons.append(detailButton, mapButton);
+  buttons.append(detailButton, nextLink);
   body.append(badge, title, short, dl, buttons);
   card.append(image, body);
   cards.appendChild(card);

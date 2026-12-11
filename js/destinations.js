@@ -3,15 +3,16 @@
 const DESTINATIONS = [
   {
     id:"baduy-dalam", name:"Kawasan Baduy Dalam", type:"Kawasan adat",
-    short:"Kawasan adat dengan aturan ketat. Ikuti ketentuan setempat saat berkunjung.",
+    short:"Kawasan adat dengan akses terbatas. Sengaja tidak ditandai di peta; baca ketentuan sebelum merencanakan kunjungan.",
     attraction:"Kehidupan adat dan hubungan masyarakat dengan alam.",
     challenge:"Berat. Pengunjung umumnya berjalan kaki.",
-    detail:"Baduy Dalam menerapkan pembatasan adat yang ketat. Tanyakan aturan terbaru, termasuk pemotretan dan izin masuk, kepada pihak setempat sebelum berkunjung. Kawasan ini tidak ditandai di peta.",
-    coords:null, restricted:true, lookup:"Baduy Dalam, Kanekes, Lebak, Banten"
+    detail:"Di Baduy Dalam, foto dan video dilarang. Akses mengikuti ketentuan adat dan dapat ditutup saat Kawalu. Baca ketentuan akses dan sumbernya, lalu konfirmasi penerimaan tamu pada tanggal rencana Anda kepada warga atau pemandu lokal. Kawasan ini sengaja tidak ditandai di peta.",
+    coords:null, restricted:true, lookup:"Baduy Dalam, Kanekes, Lebak, Banten",
+    guideHref:"panduan.html#aturan-kawasan", guideLabel:"Lihat ketentuan akses"
   },
   {
     id:"baduy-luar", name:"Kawasan Baduy Luar", type:"Kawasan adat",
-    short:"Permukiman Baduy Luar. Pengunjung boleh datang selama mengikuti aturan adat.",
+    short:"Permukiman Baduy Luar. Konfirmasi kampung tujuan dan akses kunjungan, lalu ikuti aturan adat.",
     attraction:"Rumah tradisional, kerajinan lokal, dan suasana kampung.",
     challenge:"Ringan hingga sedang, bergantung pada jalur.",
     detail:"Titik peta mengikuti pin Wisata Suku Baduy Luar di Google Maps, bukan batas seluruh kawasan Baduy Luar. Ikuti arahan warga dan pemandu lokal serta konfirmasi akses sebelum berangkat.",
@@ -31,30 +32,34 @@ const DESTINATIONS = [
     attraction:"Gapura dan akses menuju kawasan wisata budaya.",
     challenge:"Konfirmasi kondisi transportasi dan jalur sebelum berangkat.",
     detail:"Titik peta mengikuti pin Terminal Ciboleger pada tautan Google Maps dari Dinas Pariwisata Banten. Terminal ini menjadi salah satu titik awal menuju kawasan Baduy. Tanyakan kondisi rute dan aturan terbaru kepada pemandu atau pihak setempat.",
-    coords:[-6.5940006,106.2251326], mapLabel:"Terminal Ciboleger", source:"Google Maps / Dinas Pariwisata Banten", mapsSourceUrl:"https://www.google.com/maps/place/Terminal+Ciboleger/data=!4m5!3m4!1s0x2e42691704d8eb0d:0xee273a9bc8db4895!8m2!3d-6.5940006!4d106.2251326", restricted:false
+    coords:[-6.5940006,106.2251326], mapLabel:"Terminal Ciboleger", source:"Google Maps / Dinas Pariwisata Banten", mapsSourceUrl:"https://www.google.com/maps/place/Terminal+Ciboleger/data=!4m5!3m4!1s0x2e42691704d8eb0d:0xee273a9bc8db4895!8m2!3d-6.5940006!4d106.2251326", restricted:false,
+    guideHref:"panduan.html#pertama-kali", guideLabel:"Pertama kali ke Baduy?"
   },
   {
     id:"trekking", name:"Jalur Trekking dan Perbukitan", type:"Aktivitas alam",
-    short:"Menikmati lanskap perbukitan, ladang, dan jalur pedesaan.",
+    short:"Perbukitan, ladang, dan jalur pedesaan. Aktivitas ini belum memiliki satu titik terverifikasi; tentukan jalur bersama pemandu.",
     attraction:"Pemandangan hijau dan perjalanan berjalan kaki.",
     challenge:"Sedang hingga berat, bergantung pada rute.",
     detail:"Entri ini mencakup banyak rute, jadi tidak punya satu titik di peta. Tanyakan jarak dan waktu tempuh kepada pemandu lokal. Hindari jalur saat cuaca buruk.",
-    coords:null, restricted:false
+    coords:null, restricted:false,
+    guideHref:"panduan.html#jalur", guideLabel:"Baca panduan jalur"
   },
   {
     id:"sungai", name:"Sungai dan Panorama Alam", type:"Aktivitas alam",
-    short:"Menikmati sungai dan lanskap alam di sepanjang jalur yang diperbolehkan.",
+    short:"Panorama sungai di jalur yang diperbolehkan. Belum ada titik terverifikasi; tanyakan lokasi dan batas akses kepada pemandu.",
     attraction:"Pemandangan alam terbuka dan aliran sungai.",
     challenge:"Bergantung pada lokasi dan kondisi jalur.",
     detail:"Koordinat belum diverifikasi, jadi lokasi spesifik belum ditandai. Jangan pakai sabun atau sampo di sungai.",
-    coords:null, restricted:false
+    coords:null, restricted:false,
+    guideHref:"panduan.html#sungai", guideLabel:"Baca panduan sungai"
   },
   {
     id:"budaya", name:"Permukiman Tradisional dan Budaya", type:"Pengalaman budaya",
-    short:"Mengenal rumah tradisional dan kerajinan lokal dengan menghormati warga.",
+    short:"Mengenal rumah tradisional dan kerajinan warga. Ini pengalaman budaya tanpa satu titik terverifikasi; sepakati kampung tujuan dahulu.",
     attraction:"Arsitektur tradisional dan kerajinan setempat.",
     challenge:"Ikuti arahan warga dan aturan adat.",
-    detail:"Minta izin sebelum memotret. Sepakati harga langsung dengan penjual bila membeli kerajinan, dan hormati batasan adat.",
-    coords:null, restricted:false
+    detail:"Ikuti batas dokumentasi kawasan tujuan; foto dan video dilarang di Baduy Dalam. Minta izin warga sebelum memotret di area yang diperbolehkan. Sepakati harga langsung dengan penjual bila membeli kerajinan, dan hormati batasan adat.",
+    coords:null, restricted:false,
+    guideHref:"panduan.html#etika", guideLabel:"Baca etika kunjungan"
   }
 ];

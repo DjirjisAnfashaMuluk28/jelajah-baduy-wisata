@@ -73,6 +73,7 @@
         ["#cards .card", 90],
         ["#peta .map-list li", 45],
         ["#peta .map-bar", 0],
+        [".video-frame", 0],
         [".news-grid .news-card", 100],
         [".guide article", 85],
         ["#tentang .about > div", 120],

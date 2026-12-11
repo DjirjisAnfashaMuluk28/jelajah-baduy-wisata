@@ -1,4 +1,4 @@
-# Jelajah Baduy
+# jelajah-baduy-wisata
 
 Portal informasi wisata alam dan budaya Baduy di Kabupaten Lebak, Banten. Situs ini statis: HTML, CSS, dan JavaScript biasa, ditambah React.js untuk animasi. Mahasiswa Universitas Pamulang membuatnya sebagai proyek mahasiswa.
 
@@ -17,11 +17,27 @@ Tidak ada `npm install` dan tidak ada proses build. Anda mengunggah folder ini a
 
 Peta membutuhkan koneksi internet untuk memuat Leaflet dan tile OpenStreetMap. Tombol **Lokasi Saya** membutuhkan HTTPS atau localhost, ditambah izin lokasi dari browser.
 
+## Membuka di HP, tablet, dan komputer
+
+Semua halaman memiliki tata letak responsif, menu seluler, serta dukungan layar portrait dan landscape. Gunakan browser modern seperti Chrome, Edge, Firefox, atau Safari.
+
+Untuk mencoba di perangkat lain dalam satu jaringan:
+
+1. Hubungkan komputer dan perangkat tujuan ke Wi-Fi yang sama.
+2. Buka terminal di folder yang berisi `index.html`, lalu jalankan `python -m http.server 8000 --bind 0.0.0.0`.
+3. Jalankan `ipconfig` di komputer Windows dan lihat **IPv4 Address** pada adaptor Wi-Fi yang aktif.
+4. Di browser HP atau tablet, buka `http://ALAMAT-IP-KOMPUTER:8000`, misalnya `http://192.168.1.10:8000`. `localhost` pada HP menunjuk ke HP itu sendiri.
+5. Biarkan server berjalan. Jika Windows meminta izin firewall, izinkan pada jaringan privat yang Anda gunakan. Hentikan server dengan `Ctrl+C` setelah selesai.
+
+Untuk akses dari jaringan mana pun, unggah seluruh isi folder situs ke hosting statis dengan HTTPS, lalu bagikan tautannya. File di komputer dan alamat `localhost` belum menjadi tautan publik. Fitur **Lokasi Saya** biasanya tidak tersedia melalui HTTP alamat IP lokal; gunakan HTTPS untuk fitur tersebut di perangkat lain.
+
 ## Struktur folder
 
 ```
 Jelajah_Baduy_Animasi/
-├── index.html                  Halaman utama: semua bagian situs dan urutan pemuatan skrip
+├── index.html                  Beranda dan akses cepat
+├── destinasi.html, peta.html, video.html
+├── informasi.html, panduan.html, tentang.html, kontak.html
 ├── README.md                   Dokumen ini
 ├── .gitignore                  Daftar file yang tidak ikut Git
 ├── .vscode/
@@ -31,10 +47,13 @@ Jelajah_Baduy_Animasi/
 ├── css/
 │   ├── style.css               Tampilan utama: warna, tata letak, komponen, responsif
 │   ├── form.css                Tampilan form kontak
+│   ├── media.css               Section video dan tombol musik
 │   └── react-motion.css        Gaya animasi: reveal saat scroll, hero, hover, progress bar
 ├── js/
 │   ├── destinations.js         Data 7 destinasi dan koordinatnya
-│   ├── main.js                 Navigasi, kartu destinasi, dialog, dan peta Leaflet
+│   ├── main.js                 Navigasi situs
+│   ├── cards.js                Kartu destinasi dan dialog detail
+│   ├── map.js                  Peta Leaflet dan pemilihan destinasi
 │   ├── form.js                 Validasi dan pengiriman form kontak
 │   └── react/
 │       ├── react-runtime.js    Memuat React, lalu memuat react-animations.js
@@ -43,21 +62,31 @@ Jelajah_Baduy_Animasi/
     └── react/                  Salinan lokal React 16.0.0 dan ReactDOM 16.0.1, plus lisensinya (MIT)
 ```
 
+## Video dan musik latar
+
+Video ada di `video.html` dan tombol musik tersedia di setiap halaman; logikanya di `js/media.js`, tampilannya di `css/media.css`.
+
+- **Musik:** taruh file MP3 di `assets/audio/musik-latar.mp3` (disarankan 1–2 MB, loop). Musik tidak diputar otomatis; pengunjung menyalakannya lewat tombol di pojok kanan bawah. Tombol disembunyikan otomatis jika file belum ada.
+- **Video (file lokal):** taruh MP4 (H.264) di `assets/video/jelajah-baduy.mp4`, sebaiknya di bawah 15 MB. Sampulnya `assets/img/video-poster.jpg`. Video bawaan berformat portrait (9:16); untuk video landscape, hapus kelas `video-frame--portrait` pada `#videoFrame`.
+- **Video (YouTube):** isi atribut `data-youtube` pada `#videoFrame` dengan ID video. Iframe baru dimuat setelah sampul diklik.
+- Musik berhenti sementara saat video file lokal diputar, lalu lanjut saat video dijeda atau selesai.
+- Pakai musik dan video milik sendiri atau berlisensi bebas.
+
 ## Fungsi tiap bagian
 
 ### `index.html`
 
-Berisi header, hero, akses cepat, destinasi, peta, informasi, panduan, tentang, kontak (form), dan footer. Kartu destinasi dan daftar peta kosong di HTML. `js/main.js` mengisinya dari data di `js/destinations.js`.
+Beranda menampilkan hero dan akses cepat. Setiap menu membuka berkas HTML tersendiri. Semua halaman memiliki header dan footer yang sama.
 
 ### `assets/img/`
 
-Delapan foto JPG. Nama file destinasi harus sama dengan `id` di `js/destinations.js`, karena `main.js` menyusun path foto dari `id` tersebut.
+Delapan foto JPG. Nama file destinasi harus sama dengan `id` di `js/destinations.js`, karena `cards.js` menyusun path foto dari `id` tersebut.
 
 | File | Dipakai oleh |
 | --- | --- |
 | `hero.jpg` | Latar hero (`css/style.css`) |
 | `baduy-dalam.jpg`, `baduy-luar.jpg`, `marengo.jpg`, `ciboleger.jpg`, `trekking.jpg`, `sungai.jpg`, `budaya.jpg` | Kartu destinasi (`js/main.js`) |
-| `budaya.jpg`, `marengo.jpg`, `sungai.jpg` | Kartu bacaan singkat (`index.html`) |
+| `budaya.jpg`, `marengo.jpg`, `sungai.jpg` | Kartu bacaan singkat (`informasi.html`) |
 
 ### `css/`
 
@@ -78,17 +107,9 @@ Satu konstanta, `DESTINATIONS`, berisi daftar destinasi. Setiap entri punya fiel
 | `restricted` | `true` menyembunyikan marker (dipakai untuk Baduy Dalam) |
 | `lookup` | Kata kunci pencarian untuk entri tanpa koordinat |
 
-### `js/main.js`
+### Navigasi, kartu dan peta
 
-Mengelola lima hal, berurutan dari atas ke bawah:
-
-1. Navbar: berubah warna saat scroll dan menu mobile.
-2. Kartu destinasi dan dialog detail.
-3. Peta Leaflet, marker, popup, dan tombol OpenStreetMap serta Google Maps.
-4. Tombol **Lokasi Saya**.
-5. Penanda menu aktif sesuai bagian yang terlihat.
-
-File ini memakai `DESTINATIONS`, jadi `destinations.js` harus dimuat lebih dulu.
+`js/main.js` mengelola navbar dan menu seluler. Halaman Destinasi memuat `js/cards.js` untuk kartu dan dialog detail. Tombol **Lihat di Peta** membuka `peta.html` dengan ID destinasi yang dipilih. Halaman Peta memuat `js/map.js` untuk marker, tautan peta dan tombol **Lokasi Saya**.
 
 ### `js/form.js`
 
@@ -110,16 +131,7 @@ React 16.0.0 dan ReactDOM 16.0.1 versi production, plus `LICENSE-REACT.txt`. Sit
 
 ## Urutan pemuatan
 
-`index.html` memuat skrip di akhir `<body>` dengan urutan ini:
-
-1. Leaflet (CDN cdnjs)
-2. `js/destinations.js`
-3. `js/main.js`
-4. `js/form.js`
-5. React dan ReactDOM (CDN UNPKG)
-6. `js/react/react-runtime.js`, yang memuat `js/react/react-animations.js`
-
-Urutan ini penting. `main.js` butuh `DESTINATIONS` dan Leaflet. `form.js` butuh `DESTINATIONS` untuk daftar destinasi. Animasi butuh kartu yang sudah dibuat `main.js`, supaya efek reveal menjangkau semua kartu.
+Halaman Peta memuat Leaflet. Halaman Destinasi, Peta, dan Kontak memuat `js/destinations.js` sebelum skrip khusus masing-masing halaman. Setiap halaman memuat navigasi, pengelola media, lalu React dan komponen animasi.
 
 Semua skrip berupa skrip klasik, bukan ES module. Browser memblokir ES module saat Anda membuka `index.html` langsung dari disk (`file://`), jadi struktur ini tetap bisa dibuka tanpa server.
 
@@ -151,13 +163,13 @@ Cloudflare Pages tidak memproses form dari situs statis, jadi `endpoint` perlu m
 
 **Menambah destinasi.** Salin satu entri di `js/destinations.js`, ganti `id` dan teksnya, lalu taruh foto di `assets/img/<id>.jpg`. Kartu dan daftar peta bertambah otomatis. Isi `coords` jika titiknya sudah terverifikasi, atau biarkan `null`.
 
-**Mengubah kolom form.** Tambah atau hapus kolom di `<form id="contactForm">` pada `index.html`. Aturan validasi tiap kolom ada di objek `rules` dalam `js/form.js`.
+**Mengubah kolom form.** Tambah atau hapus kolom di `<form id="contactForm">` pada `kontak.html`. Aturan validasi tiap kolom ada di objek `rules` dalam `js/form.js`.
 
-**Mengganti foto.** Timpa file di `assets/img/` dengan nama yang sama. Untuk foto di bagian Informasi, ubah atribut `style` pada `<div class="news-image">` di `index.html`.
+**Mengganti foto.** Timpa file di `assets/img/` dengan nama yang sama. Untuk foto di bagian Informasi, ubah atribut `style` pada `<div class="news-image">` di `informasi.html`.
 
 **Mengubah warna.** Edit variabel di `:root` pada `css/style.css`.
 
-**Memperbarui cache.** Setiap `<link>` dan `<script>` lokal punya `?v=2026112306`. Ganti angkanya di `index.html` dan `js/react/react-runtime.js` setiap kali Anda mengubah CSS atau JS, supaya browser pengunjung memuat versi terbaru.
+**Memperbarui cache.** URL CSS dan skrip lokal memakai parameter versi `?v=`. Ganti angkanya di halaman terkait dan `js/react/react-runtime.js` setiap kali Anda mengubah CSS atau JS, supaya browser pengunjung memuat versi terbaru.
 
 ## Deploy
 

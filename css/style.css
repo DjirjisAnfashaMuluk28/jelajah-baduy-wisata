@@ -250,3 +250,5 @@ dialog #dText { margin-block: 20px 24px; font-size: .95rem; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; animation: none !important; }
 }
+
+.inner-page main { padding-top: var(--header-offset, var(--nav-height)); }

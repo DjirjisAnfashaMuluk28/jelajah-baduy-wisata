@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Peta Wisata | Jelajah Baduy</title>
+  <meta name="description" content="Portal informasi destinasi, budaya, panduan, dan peta wisata Baduy di Kabupaten Lebak, Banten.">
+  <meta name="theme-color" content="#294936">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css">
+  <link rel="stylesheet" href="css/style.css?v=2026121101">
+  <link rel="stylesheet" href="css/form.css?v=2026121102">
+  <link rel="stylesheet" href="css/react-motion.css?v=2026121102">
+  <link rel="stylesheet" href="css/media.css?v=2026121102">
+</head>
+<body class="inner-page">
+<a class="skip" href="#konten">Lewati ke konten</a>
+
+<header class="nav inner-nav scrolled">
+  <div class="wrap nav-in">
+    <a href="index.html" class="brand" aria-label="Jelajah Baduy, beranda">
+      <span class="brand-mark" aria-hidden="true">JB</span>
+      <span class="brand-copy"><strong>Jelajah Baduy</strong><small>Wisata Alam &amp; Budaya Lebak</small></span>
+    </a>
+    <button class="nav-toggle" id="navToggle" type="button" aria-label="Buka menu" aria-expanded="false" aria-controls="menu">Menu</button>
+    <nav id="menu" aria-label="Navigasi utama">
+      <a href="index.html">Beranda</a>
+      <a href="destinasi.html">Destinasi</a>
+      <a class="active" aria-current="page" href="peta.html">Peta Wisata</a>
+      <a href="video.html">Video</a>
+      <a href="informasi.html">Informasi</a>
+      <a href="panduan.html">Panduan</a>
+      <a href="tentang.html">Tentang</a>
+      <a href="kontak.html">Kontak</a>
+    </nav>
+  </div>
+</header>
+
+<main id="konten" tabindex="-1">
+  <section class="section alt" id="peta">
+    <div class="wrap">
+      <div class="section-heading">
+        <div><p class="section-eyebrow">ORIENTASI PERJALANAN</p><h2>Peta Wisata Baduy</h2><p class="lead">Pilih destinasi atau klik marker untuk melihat lokasi. Titik Baduy Luar, Kampung Marengo, dan Terminal Ciboleger mengikuti koordinat pin Google Maps.</p></div>
+      </div>
+      <div class="map-layout">
+        <ul class="map-list" id="mapList" aria-label="Daftar destinasi wisata"></ul>
+        <div class="map-box">
+          <div id="map" role="region" aria-label="Peta lokasi wisata Baduy di Kanekes, Lebak"></div>
+          <div class="map-bar">
+            <p id="mapNote" role="status" aria-live="polite" aria-atomic="true">Pilih destinasi untuk melihat informasi lokasi. Titik yang tersedia mengikuti koordinat pin Google Maps.</p>
+            <div class="btns">
+              <button class="btn btn-small" id="locateBtn" type="button">Lokasi Saya</button>
+              <a class="btn btn-small" id="osmLink" target="_blank" rel="noopener noreferrer" href="https://www.openstreetmap.org/?mlat=-6.5958483&amp;mlon=106.2256021#map=16/-6.5958483/106.2256021">OpenStreetMap</a>
+              <a class="btn btn-small" id="gmapsLink" target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/search/?api=1&amp;query=-6.5958483%2C106.2256021">Google Maps</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap foot-in">
+    <div><a href="index.html" class="footer-brand">Jelajah Baduy</a><p>Portal Informasi Wisata Alam &amp; Budaya</p><p>Kabupaten Lebak, Banten</p></div>
+    <nav aria-label="Navigasi footer"><p><strong>Jelajahi</strong></p><a href="destinasi.html">Destinasi Wisata</a><a href="peta.html">Peta Wisata</a><a href="video.html">Video</a><a href="informasi.html">Informasi</a><a href="panduan.html">Panduan Perjalanan</a><a href="kontak.html">Kontak</a></nav>
+    <div><p><strong>Referensi</strong></p><a href="https://lebakkab.go.id" target="_blank" rel="noopener noreferrer">Portal Pemerintah Kabupaten Lebak</a><br><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">Data peta OpenStreetMap</a><p class="footer-disclaimer">Situs informasi independen tanpa afiliasi pemerintah.</p></div>
+  </div>
+  <p class="copy wrap">© 2026 Jelajah Baduy · Proyek mahasiswa Universitas Pamulang</p>
+</footer>
+
+<audio id="bgMusic" loop preload="metadata">
+  <source src="assets/audio/musik-latar.mp3" type="audio/mpeg">
+</audio>
+<button class="music-toggle" id="musicToggle" type="button" aria-pressed="false" aria-label="Putar musik latar" title="Putar musik latar" hidden>
+  <span class="music-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+</button>
+
+<div id="react-motion-root"></div>
+
+<!-- 1. Leaflet untuk peta. -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
+<!-- 2. Logika situs: data destinasi dulu, lalu navigasi, kartu, dan peta. -->
+<script src="js/destinations.js?v=2026121002"></script>
+<script src="js/main.js?v=2026121102"></script>
+<script src="js/map.js?v=2026121002"></script>
+<script src="js/media.js?v=2026121002"></script>
+<!-- 3. React 18 untuk animasi. Jika CDN gagal, react-runtime.js memuat salinan lokal di vendor/react/. -->
+<script src="https://unpkg.com/react@18.3.1/umd/react.production.min.js" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js" crossorigin="anonymous"></script>
+<script src="js/react/react-runtime.js?v=2026121002"></script>
+</body>
+</html>

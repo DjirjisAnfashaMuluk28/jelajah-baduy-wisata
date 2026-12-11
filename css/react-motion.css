@@ -93,7 +93,7 @@
 .shortcut:hover .shortcut-icon { transform: rotate(-8deg) scale(1.07); background: #fff; }
 
 @media (max-width: 640px) {
-  .react-back-top { width: 46px; height: 46px; border-radius: 14px; right: 16px; bottom: max(16px, env(safe-area-inset-bottom, 0px)); }
+  .react-back-top { width: 46px; height: 46px; border-radius: 14px; right: max(16px, env(safe-area-inset-right, 0px)); bottom: max(16px, env(safe-area-inset-bottom, 0px)); }
   .react-reveal { transform: translate3d(0, 18px, 0); transition-duration: 560ms; }
 }
 @media (prefers-reduced-motion: reduce) {

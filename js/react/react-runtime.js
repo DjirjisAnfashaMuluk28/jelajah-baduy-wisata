@@ -14,14 +14,14 @@
 
   function start() {
     if (window.React && window.ReactDOM) {
-      addScript("js/react/react-animations.js?v=2026112306");
+      addScript("js/react/react-animations.js?v=2026121002");
       return;
     }
 
     // Website tetap bisa digunakan tanpa internet setelah file ZIP diekstrak.
     addScript("vendor/react/react.production.min.js", function () {
       addScript("vendor/react/react-dom.production.min.js", function () {
-        addScript("js/react/react-animations.js?v=2026112306");
+        addScript("js/react/react-animations.js?v=2026121002");
       });
     });
   }
